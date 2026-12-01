@@ -2,6 +2,7 @@ using Chunk.Core.Commands;
 using Chunk.Worker.Slack;
 using Moq;
 using SlackNet;
+using SlackNet.Blocks;
 using SlackNet.Events;
 using SlackNet.WebApi;
 
@@ -33,9 +34,33 @@ public class ChatEventHandlerTests
     }
 
     [Fact]
+    public async Task Handle_Message_TextOnlyReply_HasNoBlocks()
+    {
+        _commands.Setup(c => c.HandleAsync("!weather 02025", It.IsAny<CancellationToken>())).ReturnsAsync("sunny");
+
+        await _handler.Handle(new MessageEvent { Text = "!weather 02025", Channel = "C1" });
+
+        _chat.Verify(c => c.PostMessage(It.Is<Message>(m => m.Blocks == null || m.Blocks.Count == 0), It.IsAny<CancellationToken>()));
+    }
+
+    [Fact]
+    public async Task Handle_Message_ReplyWithImage_PostsImageBlock()
+    {
+        _commands.Setup(c => c.HandleAsync("!gif", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new BotReply("shuffle", "https://example.com/a.gif"));
+
+        await _handler.Handle(new MessageEvent { Text = "!gif", Channel = "C1" });
+
+        _chat.Verify(c => c.PostMessage(
+            It.Is<Message>(m => m.Text == "shuffle" && m.Blocks.OfType<ImageBlock>()
+                .Any(b => b.ImageUrl == "https://example.com/a.gif" && b.AltText == "shuffle")),
+            It.IsAny<CancellationToken>()));
+    }
+
+    [Fact]
     public async Task Handle_MessageThatIsNotACommand_PostsNothing()
     {
-        _commands.Setup(c => c.HandleAsync(It.IsAny<string>(), It.IsAny<CancellationToken>())).ReturnsAsync((string?)null);
+        _commands.Setup(c => c.HandleAsync(It.IsAny<string>(), It.IsAny<CancellationToken>())).ReturnsAsync((BotReply?)null);
 
         await _handler.Handle(new MessageEvent { Text = "just chatting", Channel = "C1" });
 

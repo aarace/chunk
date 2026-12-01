@@ -1,4 +1,7 @@
 using Chunk.Core.Commands;
+using Chunk.Core.Dice;
+using Chunk.Core.Gifs;
+using Chunk.Core.Movies;
 using Chunk.Core.Weather;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -16,7 +19,17 @@ public static class ServiceCollectionExtensions
             c => c.BaseAddress = new Uri("https://api.open-meteo.com/"));
         services.AddSingleton<IWeatherService, WeatherService>();
 
+        services.AddHttpClient(RottenTomatoesService.ClientName, c =>
+        {
+            c.BaseAddress = new Uri(RottenTomatoesService.BaseUrl);
+            c.DefaultRequestHeaders.UserAgent.ParseAdd("ChunkBot/1.0 (Slack bot)");
+        });
+        services.AddSingleton<IRottenTomatoesService, RottenTomatoesService>();
+
         services.AddSingleton<IBotCommand, WeatherCommand>();
+        services.AddSingleton<IBotCommand, RottenTomatoesCommand>();
+        services.AddSingleton<IBotCommand>(_ => new DiceCommand());
+        services.AddSingleton<IBotCommand, TruffleShuffleCommand>();
 
         return services;
     }

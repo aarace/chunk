@@ -17,6 +17,7 @@ public static class ServiceCollectionExtensions
             .RegisterEventHandler<MessageEvent, ChatEventHandler>()
             .RegisterEventHandler<AppMention, ChatEventHandler>());
 
+        services.AddSingleton<StartupAnnouncer>();
         services.AddHostedService<SocketModeService>();
 
         return services;

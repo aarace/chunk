@@ -16,7 +16,7 @@ public class WeatherCommandTests
     [Fact]
     public async Task ExecuteAsync_NoArgs_ReturnsUsage()
     {
-        var reply = await _command.ExecuteAsync(" ", CancellationToken.None);
+        var reply = (await _command.ExecuteAsync(" ", CancellationToken.None)).Text;
 
         Assert.StartsWith("Usage:", reply);
         _weatherService.VerifyNoOtherCalls();
@@ -28,7 +28,7 @@ public class WeatherCommandTests
         _weatherService.Setup(s => s.GetWeatherAsync("Nowhereville", It.IsAny<CancellationToken>()))
             .ReturnsAsync((WeatherReport?)null);
 
-        var reply = await _command.ExecuteAsync("Nowhereville", CancellationToken.None);
+        var reply = (await _command.ExecuteAsync("Nowhereville", CancellationToken.None)).Text;
 
         Assert.Contains("couldn't find", reply);
     }
@@ -45,7 +45,7 @@ public class WeatherCommandTests
             ]);
         _weatherService.Setup(s => s.GetWeatherAsync("02025", It.IsAny<CancellationToken>())).ReturnsAsync(report);
 
-        var reply = await _command.ExecuteAsync("02025", CancellationToken.None);
+        var reply = (await _command.ExecuteAsync("02025", CancellationToken.None)).Text;
 
         Assert.Contains("*Weather for Cohasset, Massachusetts*", reply);
         Assert.Contains(":sunny: Clear, *51°F* (feels like 45°F)", reply);

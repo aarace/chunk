@@ -7,11 +7,13 @@ namespace Chunk.Worker.Slack;
 public class SocketModeService : BackgroundService
 {
     private readonly ISlackSocketModeClient _client;
+    private readonly StartupAnnouncer _announcer;
     private readonly ILogger<SocketModeService> _logger;
 
-    public SocketModeService(IServiceProvider serviceProvider, ILogger<SocketModeService> logger)
+    public SocketModeService(IServiceProvider serviceProvider, StartupAnnouncer announcer, ILogger<SocketModeService> logger)
     {
         _client = serviceProvider.SlackServices().GetSocketModeClient();
+        _announcer = announcer;
         _logger = logger;
     }
 
@@ -19,6 +21,7 @@ public class SocketModeService : BackgroundService
     {
         await _client.Connect(new SocketModeConnectionOptions(), stoppingToken);
         _logger.LogInformation("Connected to Slack via Socket Mode");
+        await _announcer.AnnounceAsync(stoppingToken);
     }
 
     public override async Task StopAsync(CancellationToken cancellationToken)

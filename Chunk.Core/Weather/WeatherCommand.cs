@@ -17,7 +17,7 @@ public class WeatherCommand : IBotCommand
     public string Usage => "weather <zip or city>";
     public string Description => "current conditions and a 3-day forecast";
 
-    public async Task<string> ExecuteAsync(string args, CancellationToken cancellationToken)
+    public async Task<BotReply> ExecuteAsync(string args, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(args))
         {

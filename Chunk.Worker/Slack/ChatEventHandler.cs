@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Chunk.Core.Commands;
 using SlackNet;
+using SlackNet.Blocks;
 using SlackNet.Events;
 using SlackNet.WebApi;
 
@@ -58,12 +59,25 @@ public partial class ChatEventHandler : IEventHandler<MessageEvent>, IEventHandl
             return;
         }
 
-        await _slack.Chat.PostMessage(new Message
+        var message = new Message
         {
             Channel = channel,
-            Text = reply,
+            Text = reply.Text,
             ThreadTs = threadTs
-        });
+        };
+
+        // Slack doesn't reliably unfurl image links posted by bots, so images go in an image block.
+        // With blocks present, Text is only used for notifications and fallback.
+        if (reply.ImageUrl is not null)
+        {
+            message.Blocks =
+            [
+                new SectionBlock { Text = new Markdown(reply.Text) },
+                new ImageBlock { ImageUrl = reply.ImageUrl, AltText = reply.Text }
+            ];
+        }
+
+        await _slack.Chat.PostMessage(message);
     }
 
     [GeneratedRegex(@"^\s*<@[A-Z0-9]+>")]

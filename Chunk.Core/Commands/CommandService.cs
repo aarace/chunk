@@ -17,7 +17,7 @@ public class CommandService : ICommandService
         _logger = logger;
     }
 
-    public async Task<string?> HandleAsync(string text, CancellationToken cancellationToken)
+    public async Task<BotReply?> HandleAsync(string text, CancellationToken cancellationToken)
     {
         var trimmed = text.Trim();
         if (trimmed.Length < 2 || trimmed[0] != Prefix || char.IsWhiteSpace(trimmed[1]))
@@ -36,7 +36,13 @@ public class CommandService : ICommandService
 
         if (!_commands.TryGetValue(name, out var command))
         {
-            return $"I don't know `{Prefix}{name}`. Try `{Prefix}{HelpCommandName}`.";
+            command = _commands.Values.OfType<IPatternBotCommand>().FirstOrDefault(c => c.Matches(name));
+            if (command is null)
+            {
+                return $"I don't know `{Prefix}{name}`. Try `{Prefix}{HelpCommandName}`.";
+            }
+
+            args = name;
         }
 
         try
