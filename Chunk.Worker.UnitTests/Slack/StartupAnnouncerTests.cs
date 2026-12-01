@@ -34,7 +34,7 @@ public class StartupAnnouncerTests
         await Create(null).AnnounceAsync(CancellationToken.None);
 
         _chat.Verify(c => c.PostMessage(
-            It.Is<Message>(m => m.Channel == "#bot-testing" && m.Text == "hey guys"),
+            It.Is<Message>(m => m.Channel == "#bot-testing" && m.Text == "hey you guys!!!!!"),
             It.IsAny<CancellationToken>()));
     }
 

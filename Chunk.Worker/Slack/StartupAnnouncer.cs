@@ -8,7 +8,7 @@ public class StartupAnnouncer
 {
     public const string ChannelSetting = "SLACK_STARTUP_CHANNEL";
     public const string DefaultChannel = "#bot-testing";
-    public const string Greeting = "hey guys";
+    public const string Greeting = "hey you guys!!!!!";
 
     private readonly ISlackApiClient _slack;
     private readonly ILogger<StartupAnnouncer> _logger;

@@ -2,6 +2,7 @@ using Chunk.Core.Commands;
 using Chunk.Core.Dice;
 using Chunk.Core.Gifs;
 using Chunk.Core.Movies;
+using Chunk.Core.News;
 using Chunk.Core.Weather;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -26,7 +27,11 @@ public static class ServiceCollectionExtensions
         });
         services.AddSingleton<IRottenTomatoesService, RottenTomatoesService>();
 
+        services.AddHttpClient(HackerNewsService.ClientName, c => c.BaseAddress = new Uri(HackerNewsService.BaseUrl));
+        services.AddSingleton<IHackerNewsService, HackerNewsService>();
+
         services.AddSingleton<IBotCommand, WeatherCommand>();
+        services.AddSingleton<IBotCommand, NewsCommand>();
         services.AddSingleton<IBotCommand, RottenTomatoesCommand>();
         services.AddSingleton<IBotCommand>(_ => new DiceCommand());
         services.AddSingleton<IBotCommand, TruffleShuffleCommand>();

@@ -1,6 +1,6 @@
 # Chunk
 
-A Slack bot that answers `!commands` in DMs and channels over Socket Mode (no public URL needed). Says "hey guys" in `#bot-testing` when it comes online.
+A Slack bot that answers `!commands` in DMs and channels over Socket Mode (no public URL needed). Says "hey you guys!!!!!" in `#bot-testing` when it comes online.
 
 ## Commands
 
@@ -8,6 +8,7 @@ A Slack bot that answers `!commands` in DMs and channels over Socket Mode (no pu
 |---|---|
 | `!help` | List commands |
 | `!weather <zip or city>` | Current conditions and 3-day forecast ([Open-Meteo](https://open-meteo.com)) |
+| `!news` | Top 5 Hacker News stories with links |
 | `!rt <movie or link>` | Rotten Tomatoes scores, e.g. `The Terminator (1984) 90% 🍅 89% 🍿`; up to 3 options if ambiguous |
 | `!<count>d<sides>` | Roll up to 5 dice, e.g. `!2d6` (d4, d6, d8, d10, d12, d20, d100) |
 | `!truffleshuffle` | Do the truffle shuffle |
