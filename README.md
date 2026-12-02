@@ -8,6 +8,7 @@ A Slack bot that answers `!commands` in DMs and channels over Socket Mode (no pu
 |---|---|
 | `!help` | List commands |
 | `!weather <zip or city>` | Current conditions, sunrise/sunset, and 3-day forecast ([Open-Meteo](https://open-meteo.com)) |
+| `!time` | Local time in Boston and Los Angeles |
 | `!stock <tickers>` | Price and today's change for up to 5 US tickers, e.g. `!stock AAPL MSFT` |
 | `!wiki <topic>` | First sentence of the Wikipedia article, with a link |
 | `!news` | Top 5 Hacker News stories with links |

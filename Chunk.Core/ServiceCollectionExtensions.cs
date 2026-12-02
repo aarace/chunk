@@ -1,3 +1,4 @@
+using Chunk.Core.Clock;
 using Chunk.Core.Commands;
 using Chunk.Core.Dice;
 using Chunk.Core.Gifs;
@@ -61,6 +62,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IBotCommand>(_ => new DiceCommand());
         services.AddSingleton<IBotCommand, TruffleShuffleCommand>();
         services.AddSingleton<IBotCommand>(_ => new GooniesCommand());
+        services.AddSingleton<IBotCommand>(_ => new TimeCommand());
 
         return services;
     }
