@@ -6,6 +6,7 @@ using Chunk.Core.News;
 using Chunk.Core.Quotes;
 using Chunk.Core.Stocks;
 using Chunk.Core.Weather;
+using Chunk.Core.Wiki;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Chunk.Core;
@@ -44,7 +45,16 @@ public static class ServiceCollectionExtensions
         });
         services.AddSingleton<IStockService, StockService>();
 
+        services.AddHttpClient(WikipediaService.ClientName, c =>
+        {
+            c.BaseAddress = new Uri(WikipediaService.BaseUrl);
+            // Wikimedia rejects requests without a descriptive User-Agent.
+            c.DefaultRequestHeaders.UserAgent.ParseAdd("ChunkBot/1.0 (Slack bot)");
+        });
+        services.AddSingleton<IWikipediaService, WikipediaService>();
+
         services.AddSingleton<IBotCommand, WeatherCommand>();
+        services.AddSingleton<IBotCommand, WikiCommand>();
         services.AddSingleton<IBotCommand, StockCommand>();
         services.AddSingleton<IBotCommand, NewsCommand>();
         services.AddSingleton<IBotCommand, RottenTomatoesCommand>();
