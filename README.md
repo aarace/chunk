@@ -8,10 +8,12 @@ A Slack bot that answers `!commands` in DMs and channels over Socket Mode (no pu
 |---|---|
 | `!help` | List commands |
 | `!weather <zip or city>` | Current conditions and 3-day forecast ([Open-Meteo](https://open-meteo.com)) |
+| `!stock <tickers>` | Price and today's change for up to 5 US tickers, e.g. `!stock AAPL MSFT` |
 | `!news` | Top 5 Hacker News stories with links |
 | `!rt <movie or link>` | Rotten Tomatoes scores, e.g. `The Terminator (1984) 90% 🍅 89% 🍿`; up to 3 options if ambiguous |
 | `!<count>d<sides>` | Roll up to 5 dice, e.g. `!2d6` (d4, d6, d8, d10, d12, d20, d100) |
 | `!truffleshuffle` | Do the truffle shuffle |
+| `!goonies` | Random Goonies quote |
 
 Mentions work too: `@Chunk weather 02025`.
 
@@ -32,6 +34,7 @@ Create the app at api.slack.com/apps with Socket Mode on:
 |---|---|
 | `SLACK_BOT_TOKEN` | Bot token (`xoxb-…`) |
 | `SLACK_APP_TOKEN` | App-level token (`xapp-…`) |
+| `FINNHUB_API_KEY` | Optional. Free key from [finnhub.io](https://finnhub.io/register) for `!stock` |
 | `SLACK_STARTUP_CHANNEL` | Optional. Startup greeting channel (default `#bot-testing`; empty disables) |
 
 Local dev uses user secrets:
