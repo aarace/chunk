@@ -10,6 +10,14 @@ public record CurrentConditions(
     double WindMph,
     double GustMph);
 
-public record DailyForecast(DateOnly Date, int WeatherCode, double HighF, double LowF, int? PrecipitationChancePercent);
+/// <param name="Sunrise">Local time; null when the sun doesn't rise or set that day (polar day or night).</param>
+public record DailyForecast(
+    DateOnly Date,
+    int WeatherCode,
+    double HighF,
+    double LowF,
+    int? PrecipitationChancePercent,
+    TimeOnly? Sunrise = null,
+    TimeOnly? Sunset = null);
 
 public record WeatherReport(WeatherLocation Location, CurrentConditions Current, IReadOnlyList<DailyForecast> Daily);

@@ -29,7 +29,7 @@ public partial class WeatherService : IWeatherService
         var lon = place.Longitude.ToString(CultureInfo.InvariantCulture);
         var url = $"v1/forecast?latitude={lat}&longitude={lon}" +
                   "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m" +
-                  "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+                  "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset" +
                   "&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=3";
 
         var forecast = await _httpClientFactory.CreateClient(ForecastClientName)
@@ -50,7 +50,9 @@ public partial class WeatherService : IWeatherService
                 forecast.Daily.WeatherCode[i],
                 forecast.Daily.TemperatureMax[i],
                 forecast.Daily.TemperatureMin[i],
-                forecast.Daily.PrecipitationProbabilityMax[i]))
+                forecast.Daily.PrecipitationProbabilityMax[i],
+                SunTime(forecast.Daily.Sunrise, forecast.Daily.Sunset, i, rise: true),
+                SunTime(forecast.Daily.Sunrise, forecast.Daily.Sunset, i, rise: false)))
             .ToList();
 
         return new WeatherReport(
@@ -71,6 +73,22 @@ public partial class WeatherService : IWeatherService
         var response = await _httpClientFactory.CreateClient(GeocodingClientName)
             .GetFromJsonAsync<GeocodingResponse>(query, cancellationToken);
         return response?.Results?.FirstOrDefault();
+    }
+
+    /// <summary>
+    /// Open-Meteo reports the same value for sunrise and sunset when the sun never rises or never sets,
+    /// so treat that as "no sunrise/sunset" rather than showing two identical times.
+    /// </summary>
+    private static TimeOnly? SunTime(List<string?>? sunrises, List<string?>? sunsets, int day, bool rise)
+    {
+        var sunrise = sunrises?.ElementAtOrDefault(day);
+        var sunset = sunsets?.ElementAtOrDefault(day);
+        if (string.IsNullOrEmpty(sunrise) || string.IsNullOrEmpty(sunset) || sunrise == sunset)
+        {
+            return null;
+        }
+
+        return TimeOnly.FromDateTime(DateTime.Parse(rise ? sunrise : sunset, CultureInfo.InvariantCulture));
     }
 
     [GeneratedRegex(@"^\d{5}$")]
@@ -102,5 +120,7 @@ public partial class WeatherService : IWeatherService
         [property: JsonPropertyName("weather_code")] List<int> WeatherCode,
         [property: JsonPropertyName("temperature_2m_max")] List<double> TemperatureMax,
         [property: JsonPropertyName("temperature_2m_min")] List<double> TemperatureMin,
-        [property: JsonPropertyName("precipitation_probability_max")] List<int?> PrecipitationProbabilityMax);
+        [property: JsonPropertyName("precipitation_probability_max")] List<int?> PrecipitationProbabilityMax,
+        [property: JsonPropertyName("sunrise")] List<string?>? Sunrise,
+        [property: JsonPropertyName("sunset")] List<string?>? Sunset);
 }

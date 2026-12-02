@@ -41,6 +41,10 @@ public class WeatherCommand : IBotCommand
         sb.Append($"*Weather for {place}*\n");
         sb.Append($"{emoji} {description}, *{c.TemperatureF:0}°F* (feels like {c.FeelsLikeF:0}°F)\n");
         sb.Append($"Humidity {c.HumidityPercent}% · Wind {c.WindMph:0} mph, gusts {c.GustMph:0} mph\n");
+        if (report.Daily.FirstOrDefault() is { Sunrise: { } sunrise, Sunset: { } sunset })
+        {
+            sb.Append($"🌅 {FormatTime(sunrise)} · 🌇 {FormatTime(sunset)}\n");
+        }
 
         foreach (var day in report.Daily)
         {
@@ -52,4 +56,6 @@ public class WeatherCommand : IBotCommand
 
         return sb.ToString();
     }
+
+    private static string FormatTime(TimeOnly time) => time.ToString("h:mm tt", CultureInfo.InvariantCulture);
 }

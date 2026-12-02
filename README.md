@@ -7,7 +7,7 @@ A Slack bot that answers `!commands` in DMs and channels over Socket Mode (no pu
 | Command | What it does |
 |---|---|
 | `!help` | List commands |
-| `!weather <zip or city>` | Current conditions and 3-day forecast ([Open-Meteo](https://open-meteo.com)) |
+| `!weather <zip or city>` | Current conditions, sunrise/sunset, and 3-day forecast ([Open-Meteo](https://open-meteo.com)) |
 | `!stock <tickers>` | Price and today's change for up to 5 US tickers, e.g. `!stock AAPL MSFT` |
 | `!wiki <topic>` | First sentence of the Wikipedia article, with a link |
 | `!news` | Top 5 Hacker News stories with links |
