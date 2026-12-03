@@ -16,6 +16,7 @@ public class NewsCommand : IBotCommand
 
     public string Name => "news";
     public string Usage => "news";
+    public string Category => CommandCategory.NewsWeather;
     public string Description => "top 5 stories on Hacker News";
 
     public async Task<BotReply> ExecuteAsync(string args, CancellationToken cancellationToken)

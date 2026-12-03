@@ -17,6 +17,7 @@ public class TruffleShuffleCommand : IBotCommand
 
     public string Name => "truffleshuffle";
     public string Usage => "truffleshuffle";
+    public string Category => CommandCategory.Fun;
     public string Description => "do the truffle shuffle";
 
     public Task<BotReply> ExecuteAsync(string args, CancellationToken cancellationToken)

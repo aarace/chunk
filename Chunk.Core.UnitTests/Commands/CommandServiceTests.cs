@@ -15,9 +15,11 @@ public class CommandServiceTests
         _weather.SetupGet(c => c.Name).Returns("weather");
         _weather.SetupGet(c => c.Usage).Returns("weather <zip or city>");
         _weather.SetupGet(c => c.Description).Returns("the weather");
+        _weather.SetupGet(c => c.Category).Returns(CommandCategory.NewsWeather);
         _dice.SetupGet(c => c.Name).Returns("roll");
         _dice.SetupGet(c => c.Usage).Returns("<count>d<sides>");
         _dice.SetupGet(c => c.Description).Returns("roll dice");
+        _dice.SetupGet(c => c.Category).Returns(CommandCategory.Fun);
         _dice.Setup(c => c.Matches("2d6")).Returns(true);
         _service = new CommandService([_weather.Object, _dice.Object], NullLogger<CommandService>.Instance);
     }
@@ -66,6 +68,27 @@ public class CommandServiceTests
 
         Assert.Contains("`!weather <zip or city>`: the weather", reply);
         Assert.Contains("`!help`", reply);
+    }
+
+    [Fact]
+    public async Task HandleAsync_Help_GroupsByCategoryInDisplayOrder()
+    {
+        var other = new Mock<IBotCommand>();
+        other.SetupGet(c => c.Name).Returns("aaa");
+        other.SetupGet(c => c.Usage).Returns("aaa");
+        other.SetupGet(c => c.Description).Returns("uncategorized");
+        other.SetupGet(c => c.Category).Returns("Misc");
+        var service = new CommandService([_dice.Object, other.Object, _weather.Object], NullLogger<CommandService>.Instance);
+
+        var reply = (await service.HandleAsync("!help", CancellationToken.None))?.Text;
+
+        Assert.Equal(
+            "*Here's what I can do:*\n" +
+            "\n*News/Weather*\n• `!weather <zip or city>`: the weather\n" +
+            "\n*Fun*\n• `!<count>d<sides>`: roll dice\n" +
+            "\n*Misc*\n• `!aaa`: uncategorized\n" +
+            "\n`!help`: show this list",
+            reply);
     }
 
     [Fact]

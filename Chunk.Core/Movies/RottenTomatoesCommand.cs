@@ -17,6 +17,7 @@ public partial class RottenTomatoesCommand : IBotCommand
 
     public string Name => "rt";
     public string Usage => "rt <movie or Rotten Tomatoes link>";
+    public string Category => CommandCategory.TvMovies;
     public string Description => "Rotten Tomatoes Tomatometer and Popcornmeter scores for a movie";
 
     public async Task<BotReply> ExecuteAsync(string args, CancellationToken cancellationToken)

@@ -17,6 +17,7 @@ public partial class StockCommand : IBotCommand
 
     public string Name => "stock";
     public string Usage => "stock <ticker> [more tickers]";
+    public string Category => CommandCategory.Info;
     public string Description => $"current price and today's change, up to {MaxSymbols} tickers";
 
     public async Task<BotReply> ExecuteAsync(string args, CancellationToken cancellationToken)

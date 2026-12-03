@@ -19,6 +19,7 @@ public partial class DiceCommand : IPatternBotCommand
 
     public string Name => "roll";
     public string Usage => "<count>d<sides>";
+    public string Category => CommandCategory.Fun;
     public string Description =>
         $"roll up to {MaxDice} dice, e.g. `{CommandService.Prefix}2d6` or `{CommandService.Prefix}1d20` " +
         $"(sides: {string.Join(", ", SupportedSides)})";

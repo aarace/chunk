@@ -59,11 +59,25 @@ public class CommandService : ICommandService
     private string BuildHelp()
     {
         var sb = new StringBuilder("*Here's what I can do:*\n");
-        foreach (var command in _commands.Values.OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase))
+        var groups = _commands.Values
+            .GroupBy(c => c.Category)
+            .OrderBy(g => CategoryRank(g.Key))
+            .ThenBy(g => g.Key, StringComparer.OrdinalIgnoreCase);
+        foreach (var group in groups)
         {
-            sb.Append($"• `{Prefix}{command.Usage}`: {command.Description}\n");
+            sb.Append($"\n*{group.Key}*\n");
+            foreach (var command in group.OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase))
+            {
+                sb.Append($"• `{Prefix}{command.Usage}`: {command.Description}\n");
+            }
         }
-        sb.Append($"• `{Prefix}{HelpCommandName}`: show this list");
+        sb.Append($"\n`{Prefix}{HelpCommandName}`: show this list");
         return sb.ToString();
+    }
+
+    private static int CategoryRank(string category)
+    {
+        var index = CommandCategory.DisplayOrder.ToList().IndexOf(category);
+        return index < 0 ? int.MaxValue : index;
     }
 }

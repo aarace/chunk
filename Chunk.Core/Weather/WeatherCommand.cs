@@ -15,7 +15,8 @@ public class WeatherCommand : IBotCommand
 
     public string Name => "weather";
     public string Usage => "weather <zip or city>";
-    public string Description => "current conditions and a 3-day forecast";
+    public string Category => CommandCategory.NewsWeather;
+    public string Description => "current conditions, sunrise/sunset, and a 3-day forecast";
 
     public async Task<BotReply> ExecuteAsync(string args, CancellationToken cancellationToken)
     {

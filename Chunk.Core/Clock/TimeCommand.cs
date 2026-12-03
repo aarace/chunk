@@ -20,6 +20,7 @@ public class TimeCommand : IBotCommand
 
     public string Name => "time";
     public string Usage => "time";
+    public string Category => CommandCategory.Info;
     public string Description => $"local time in {string.Join(" and ", Cities.Select(c => c.City))}";
 
     public Task<BotReply> ExecuteAsync(string args, CancellationToken cancellationToken)

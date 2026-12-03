@@ -4,20 +4,24 @@ A Slack bot that answers `!commands` in DMs and channels over Socket Mode (no pu
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `!help` | List commands |
-| `!weather <zip or city>` | Current conditions, sunrise/sunset, and 3-day forecast ([Open-Meteo](https://open-meteo.com)) |
-| `!time` | Local time in Boston and Los Angeles |
-| `!stock <tickers>` | Price and today's change for up to 5 US tickers, e.g. `!stock AAPL MSFT` |
-| `!wiki <topic>` | First sentence of the Wikipedia article, with a link |
-| `!news` | Top 5 Hacker News stories with links |
-| `!rt <movie or link>` | Rotten Tomatoes scores, e.g. `The Terminator (1984) 90% 🍅 89% 🍿`; up to 3 options if ambiguous |
-| `!<count>d<sides>` | Roll up to 5 dice, e.g. `!2d6` (d4, d6, d8, d10, d12, d20, d100) |
-| `!truffleshuffle` | Do the truffle shuffle |
-| `!goonies` | Random Goonies quote |
+**News/Weather**
+- `!news`: top 5 Hacker News stories with links
+- `!weather <zip or city>`: current conditions, sunrise/sunset, and 3-day forecast ([Open-Meteo](https://open-meteo.com))
 
-Mentions work too: `@Chunk weather 02025`.
+**Info**
+- `!stock <tickers>`: price and today's change for up to 5 US tickers, e.g. `!stock AAPL MSFT`
+- `!time`: local time in Boston and Los Angeles
+- `!wiki <topic>`: first sentence of the Wikipedia article, with a link
+
+**TV/Movies**
+- `!rt <movie or link>`: Rotten Tomatoes scores, e.g. `The Terminator (1984) 90% 🍅 89% 🍿`; up to 3 options if ambiguous
+
+**Fun**
+- `!goonies`: random Goonies quote
+- `!<count>d<sides>`: roll up to 5 dice, e.g. `!2d6` (d4, d6, d8, d10, d12, d20, d100)
+- `!truffleshuffle`: do the truffle shuffle
+
+`!help` lists these in Slack. Mentions work too: `@Chunk weather 02025`.
 
 ## Slack app setup
 
@@ -58,4 +62,4 @@ Run only one instance per Slack app; Socket Mode splits events across connection
 
 ## Adding a command
 
-Implement `IBotCommand` in `Chunk.Core` and register it in `Chunk.Core/ServiceCollectionExtensions.cs`. `!help` picks it up automatically.
+Implement `IBotCommand` in `Chunk.Core` (pick a `CommandCategory`) and register it in `Chunk.Core/ServiceCollectionExtensions.cs`. `!help` picks it up automatically.

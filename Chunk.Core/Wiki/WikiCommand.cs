@@ -14,6 +14,7 @@ public partial class WikiCommand : IBotCommand
 
     public string Name => "wiki";
     public string Usage => "wiki <topic>";
+    public string Category => CommandCategory.Info;
     public string Description => "first sentence of the Wikipedia article, with a link";
 
     public async Task<BotReply> ExecuteAsync(string args, CancellationToken cancellationToken)

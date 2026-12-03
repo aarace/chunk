@@ -44,6 +44,7 @@ public class GooniesCommand : IBotCommand
 
     public string Name => "goonies";
     public string Usage => "goonies";
+    public string Category => CommandCategory.Fun;
     public string Description => "a random Goonies quote";
 
     public Task<BotReply> ExecuteAsync(string args, CancellationToken cancellationToken)
